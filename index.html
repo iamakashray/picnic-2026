@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Picnic 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+
+<style>
+body{
+background: linear-gradient(120deg,#00c6ff,#f77062,#fe5196);
+background-size:300% 300%;
+animation:bgmove 6s infinite alternate;
+font-family: Arial;
+color:white;
+text-align:center;
+padding:20px;
+overflow:hidden;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+.bubble{
+position:absolute;
+width:60px;
+height:60px;
+background:rgba(255,255,255,0.2);
+border-radius:50%;
+animation: float 6s infinite ease-in-out;
+}
+.b1{top:10%; left:10%;}
+.b2{top:40%; left:80%; width:40px;height:40px;}
+.b3{top:70%; left:20%; width:50px;height:50px;}
+.b4{top:85%; left:60%; width:30px;height:30px;}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+.box{
+background: rgba(0,0,0,0.6);
+padding:20px;
+border-radius:15px;
+max-width:380px;
+margin:auto;
+animation: slide 1s;
+position:relative;
+z-index:5;
+}
+
+@keyframes slide{
+from{transform:translateY(80px); opacity:0;}
+to{transform:translateY(0); opacity:1;}
+}
+
+input,select{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:none;
+margin-top:10px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#ffeb3b;
+font-weight:bold;
+margin-top:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+.count{
+margin:10px 0;
+font-size:16px;
+font-weight:bold;
+color:#ffeb3b;
+}
+
+footer{
+margin-top:15px;
+font-size:13px;
+opacity:0.9;
+}
+
+/* popup */
+.popup{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:10;
+}
+
+.popup-box{
+background:white;
+color:black;
+padding:20px;
+border-radius:10px;
+width:80%;
+max-width:300px;
+animation: zoom 0.5s;
+}
+
+@keyframes zoom{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC BUTTON -->
+<button id="playBtn" onclick="playMusic()" 
+style="position:fixed;bottom:20px;right:20px;
+padding:10px 15px;border:none;border-radius:50px;
+background:#ffeb3b;font-weight:bold;z-index:99;">
+🎵 Play Music
+</button>
+
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- bubbles -->
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+<div class="bubble b4"></div>
+
+<div class="box">
+
+<h2>🎉 Picnic 2026 😎</h2>
+<p><b>After Madhyamik Exam</b></p>
+
+<div class="count">
+👥 Total Registered: <span id="liveCount">0</span>
+</div>
+
+<p>📍 Venue: Jirat Bottola Ground</p>
+<p>💰 Entry Fee: ₹150</p>
+<p>👥 Conducted By: Picnic Group</p>
+
+<form id="picnicForm"
+action="https://formspree.io/f/mojjabkj"
+method="POST"
+onsubmit="return showPopup()">
+
+<input type="text" name="name" placeholder="Enter your name" required>
+
+<select name="role" required>
+<option value="">What will you bring?</option>
+<option>Water Bottle</option>
+<option>Snacks</option>
+<option>Cold Drinks</option>
+<option>Music Speaker</option>
+<option>Games Items</option>
+<option>Camera</option>
+<option>Other</option>
+</select>
+
+<button type="submit">Submit</button>
+</form>
+
+<footer>
+<p>This website is made by <b>iam_akashray_</b></p>
+<p>All results will go only to Akashray</p>
+</footer>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3>🎉 Submitted Successfully!</h3>
+<p>Your name & role sent to Akash Ray</p>
+<button onclick="closePopup()">OK</button>
+</div>
+</div>
+
+<script>
+function playMusic(){
+document.getElementById("bgMusic").play();
+document.getElementById("playBtn").innerText="🔊 Playing";
+}
+
+/* live counter */
+let key = "picnic2026akashray";
+
+fetch("https://api.countapi.xyz/get/akashray/"+key)
+.then(r=>r.json())
+.then(d=>{
+document.getElementById("liveCount").innerText = d.value || 0;
+});
+
+function showPopup(){
+fetch("https://api.countapi.xyz/hit/akashray/"+key);
+
+document.getElementById("popup").style.display="flex";
+setTimeout(()=>{
+document.getElementById("picnicForm").submit();
+},1000);
+return false;
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
